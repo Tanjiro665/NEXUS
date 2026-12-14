@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NEXUS — a portable web desktop.">
+  <title>NEXUS OS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-mark">N<span>•</span></div>
+    <div class="boot-name">NEXUS</div>
+    <div class="boot-line"><i></i></div>
+    <small>INITIALIZING PERSONAL ENVIRONMENT</small>
+  </div>
+
+  <main id="desktop" class="desktop hidden">
+    <div class="wallpaper-grid"></div>
+    <header class="topbar">
+      <button class="brand" id="startBtn" aria-label="Open launcher"><span class="brand-mark">N</span><span>NEXUS</span></button>
+      <div class="top-center"><span class="live-dot"></span><span id="statusText">SYSTEM READY</span></div>
+      <div class="top-right"><span id="networkState">LOCAL SESSION</span><span class="top-divider"></span><span id="topClock">--:--</span></div>
+    </header>
+
+    <section class="desktop-area" id="desktopArea">
+      <div class="welcome">
+        <div class="eyebrow"><span class="live-dot"></span> PERSONAL WORKSPACE / 01</div>
+        <h1>Your space.<br><em>Your rules.</em></h1>
+        <p>A compact digital workspace that travels with you.</p>
+        <div class="welcome-actions">
+          <button class="primary-btn" data-open="files">Explore files <span>↗</span></button>
+          <button class="quiet-btn" data-open="terminal">Open terminal</button>
+        </div>
+      </div>
+      <div class="desktop-shortcuts">
+        <button class="shortcut" data-open="files"><span class="shortcut-icon violet">▤</span><span>Files</span></button>
+        <button class="shortcut" data-open="notes"><span class="shortcut-icon blue">✎</span><span>Notes</span></button>
+        <button class="shortcut" data-open="terminal"><span class="shortcut-icon green">⌘</span><span>Terminal</span></button>
+        <button class="shortcut" data-open="calculator"><span class="shortcut-icon orange">＋</span><span>Calculator</span></button>
+      </div>
+      <div class="system-card">
+        <div class="card-head"><span>ENVIRONMENT</span><span class="card-live">● LIVE</span></div>
+        <div class="system-row"><span>Workspace</span><b>Ready</b></div>
+        <div class="system-row"><span>Storage</span><b id="storageLabel">Browser local</b></div>
+        <div class="system-row"><span>Session</span><b id="sessionTime">00:00</b></div>
+        <div class="system-meter"><i></i></div>
+        <small>Local browser environment · v1.0</small>
+      </div>
+    </section>
+
+    <section class="window-layer" id="windowLayer"></section>
+
+    <div class="launcher hidden" id="launcher">
+      <div class="launcher-head"><div><small>APPLICATIONS</small><h2>Launch something.</h2></div><button class="icon-btn" id="closeLauncher">×</button></div>
+      <div class="app-grid">
+        <button class="app-tile" data-open="files"><span class="tile-icon violet">▤</span><b>Files</b><small>Local workspace</small></button>
+        <button class="app-tile" data-open="notes"><span class="tile-icon blue">✎</span><b>Notes</b><small>Quick thoughts</small></button>
+        <button class="app-tile" data-open="terminal"><span class="tile-icon green">⌘</span><b>Terminal</b><small>Command console</small></button>
+        <button class="app-tile" data-open="calculator"><span class="tile-icon orange">＋</span><b>Calculator</b><small>Quick calculations</small></button>
+        <button class="app-tile" data-open="settings"><span class="tile-icon pink">⚙</span><b>Settings</b><small>Personalize NEXUS</small></button>
+        <button class="app-tile" data-open="about"><span class="tile-icon cyan">◈</span><b>About</b><small>System information</small></button>
+      </div>
+      <div class="launcher-foot"><span class="live-dot"></span> NEXUS CORE · RUNNING IN YOUR BROWSER</div>
+    </div>
+
+    <footer class="taskbar">
+      <button class="task-start" id="taskStart"><span class="brand-mark">N</span></button>
+      <div class="task-divider"></div>
+      <div class="task-apps" id="taskApps"></div>
+      <div class="task-spacer"></div>
+      <button class="install-btn hidden" id="installBtn">↓ Install NEXUS</button>
+      <button class="task-clock" id="taskClock"><b id="bottomClock">--:--</b><small id="bottomDate">---</small></button>
+    </footer>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
